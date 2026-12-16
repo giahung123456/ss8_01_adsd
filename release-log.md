@@ -1,8 +1,8 @@
 # Nhật ký bản 0.1
 
-Link chạy: *(điền link `https://<ten-dich-vu>.onrender.com` ngay sau khi bấm Deploy trên Render theo `docs/deploy.md`)*
-Dịch vụ dùng: Render (Free Web Service, Node 22)
-Commit gắn tag v0.1: `v0.1` (bản chạy thật `d39a312` + cập nhật nhật ký phát hành này)
+Link chạy: https://ss8-01-adsd.onrender.com
+Dịch vụ dùng: Render (Free Web Service, Node 22, Blueprint `render.yaml`)
+Commit gắn tag v0.1: `v0.1` (bản chạy thật deploy trên Render từ `a0cafca` / `d39a312`, kèm nhật ký kiểm trên mạng ở commit gắn tag hiện tại)
 
 ## Từng task trong plan
 
@@ -18,20 +18,21 @@ Commit gắn tag v0.1: `v0.1` (bản chạy thật `d39a312` + cập nhật nh�
 
 | Tiêu chí | Ở máy (bản chạy thật `PORT=4123 npm start`) | Trên mạng |
 |---|---|---|
-| TC1: Dữ liệu mẫu (`Nam` `2,5 giờ`), đặt `"Workshop thiết kế"` Phòng Sen `2026-12-16` `09:00–11:30` (`2,5 giờ`, tổng vừa `5,0 giờ`) → thành công, hiện `"Đã đặt phòng"`, có dòng mới trong CSDL. | Đạt — bấm trực tiếp trên trình duyệt (`Đã đặt phòng` màu xanh) + `npm run verify:quota` | *(Mở link Render bằng điện thoại kiểm lại sau khi Deploy)* |
-| TC2: Tiếp TC1 (`Nam` đủ `5,0 giờ`), đặt `"Họp nhanh"` Phòng Trúc `2026-12-17` `10:00–10:30` (`0,5 giờ`) → bị chặn, báo lỗi đỏ nêu rõ `5 giờ/tuần`, `đã dùng 5 giờ`, `còn lại 0 giờ`, không thêm vào CSDL. | Đạt — bấm trực tiếp trên trình duyệt (xem [02-prod-tc2-quota-blocked.png](docs/evidence/02-prod-tc2-quota-blocked.png)) + `npm run verify:quota` | *(Mở link Render bằng điện thoại kiểm lại sau khi Deploy)* |
-| TC3: `Nam` đủ `5,0 giờ` tuần `14/12–20/12`, đặt `"Họp đầu tuần mới"` Phòng Sen `2026-12-21` (Thứ Hai tuần mới) `09:00–11:00` → thành công. | Đạt — bấm trực tiếp trên trình duyệt (`Đã đặt phòng`) + `npm run verify:quota` | *(Kiểm thêm sau khi Deploy nếu cần)* |
-| TC4: `Nam` đủ `5,0 giờ`, hủy lịch ở `Lịch của tôi` rồi đặt bù lịch mới trong cùng tuần → thành công. | Đạt — bấm hủy có xác nhận và đặt bù trực tiếp trên trình duyệt + `npm run verify:quota` | *(Kiểm thêm sau khi Deploy nếu cần)* |
-| TC5: `Nam` có `4,5 giờ`, ở `Lịch của tôi` đổi giờ `"Họp nhóm tuần"` `09:00–10:00` → `09:00–11:00` (`2,0 giờ`, tổng `5,5 giờ`) → bị chặn, báo đã dùng `4,5 giờ` / còn lại `0,5 giờ`, giữ nguyên `09:00–10:00`. | Đạt — bấm đổi giờ trực tiếp trên trình duyệt (xem [03-prod-tc5-reschedule-blocked.png](docs/evidence/03-prod-tc5-reschedule-blocked.png)) + `npm run verify:quota` | *(Kiểm thêm sau khi Deploy nếu cần)* |
-| TC6: Tiếp TC5, đổi giờ `"Họp nhóm tuần"` `09:00–10:00` → `09:00–10:30` (`1,5 giờ`, tổng `5,0 giờ`) → thành công, dòng cũ có `cancelled_at`, thêm dòng mới `09:00–10:30`. | Đạt — bấm đổi giờ trực tiếp trên trình duyệt (thẻ cập nhật `09:00–10:30`, xem [04-prod-mobile-375.png](docs/evidence/04-prod-mobile-375.png)) + `npm run verify:quota` | *(Kiểm thêm sau khi Deploy nếu cần)* |
-| TC7: Dữ liệu sẵn `6,0 giờ` trong tuần `14/12`: giữ nguyên lịch cũ; đặt mới `0,5 giờ` & kéo dài `2,0→2,5 giờ` bị chặn (báo đã dùng `6 giờ`, còn lại `0 giờ`); rút ngắn `2,0→1,5 giờ` thành công (tổng còn `5,5 giờ`). | Đạt — `npm run verify:quota` kịch bản TC7 trên CSDL tạm | *(Kiểm thêm sau khi Deploy nếu cần)* |
-| TC8: Dữ liệu mẫu (`Nam` `2,5 giờ`, `Hà` `1,0 giờ`), đặt cho `Nam` `"Tổng kết"` Phòng Trúc `2026-12-20` (Chủ Nhật) `09:00–12:00` (`3,0 giờ`) → bị chặn (gộp 3 phòng = `5,5 giờ > 5,0 giờ`), CSDL giữ nguyên. | Đạt — bấm trực tiếp trên trình duyệt (báo `đã dùng 2,5 giờ, còn lại 2,5 giờ`) + `npm run verify:quota` | *(Kiểm thêm sau khi Deploy nếu cần)* |
+| TC1: Dữ liệu mẫu (`Nam` `2,5 giờ`), đặt `"Workshop thiết kế"` Phòng Sen `2026-12-16` `09:00–11:30` (`2,5 giờ`, tổng vừa `5,0 giờ`) → thành công, hiện `"Đã đặt phòng"`, có dòng mới trong CSDL. | Đạt — bấm trực tiếp trên trình duyệt (`Đã đặt phòng` màu xanh) + `npm run verify:quota` | Đạt — đã bấm trực tiếp trên `https://ss8-01-adsd.onrender.com` ở giao diện di động `375x812`: hiện `"Đã đặt phòng"` (xanh), không tràn ngang |
+| TC2: Tiếp TC1 (`Nam` đủ `5,0 giờ`), đặt `"Họp nhanh"` Phòng Trúc `2026-12-17` `10:00–10:30` (`0,5 giờ`) → bị chặn, báo lỗi đỏ nêu rõ `5 giờ/tuần`, `đã dùng 5 giờ`, `còn lại 0 giờ`, không thêm vào CSDL. | Đạt — bấm trực tiếp trên trình duyệt (xem [02-prod-tc2-quota-blocked.png](docs/evidence/02-prod-tc2-quota-blocked.png)) + `npm run verify:quota` | Đạt — đã bấm trực tiếp trên `https://ss8-01-adsd.onrender.com` (`375x812`): bị chặn, báo đỏ `"Vượt hạn mức 5 giờ/tuần (đã dùng 5 giờ, còn lại 0 giờ)."` (xem [05-live-render-mobile-tc2.png](docs/evidence/05-live-render-mobile-tc2.png)) |
+| TC3: `Nam` đủ `5,0 giờ` tuần `14/12–20/12`, đặt `"Họp đầu tuần mới"` Phòng Sen `2026-12-21` (Thứ Hai tuần mới) `09:00–11:00` → thành công. | Đạt — bấm trực tiếp trên trình duyệt (`Đã đặt phòng`) + `npm run verify:quota` | Đạt — đã bấm trực tiếp trên `https://ss8-01-adsd.onrender.com`: hiện `"Đã đặt phòng"` |
+| TC4: `Nam` đủ `5,0 giờ`, hủy lịch ở `Lịch của tôi` rồi đặt bù lịch mới trong cùng tuần → thành công. | Đạt — bấm hủy có xác nhận và đặt bù trực tiếp trên trình duyệt + `npm run verify:quota` | Đạt — đã hủy hai lịch thử (`Workshop thiết kế`, `Họp đầu tuần mới`) có xác nhận trực tiếp trên `https://ss8-01-adsd.onrender.com`, đưa danh sách về 2 lịch mẫu ban đầu |
+| TC5: `Nam` có `4,5 giờ`, ở `Lịch của tôi` đổi giờ `"Họp nhóm tuần"` `09:00–10:00` → `09:00–11:00` (`2,0 giờ`, tổng `5,5 giờ`) → bị chặn, báo đã dùng `4,5 giờ` / còn lại `0,5 giờ`, giữ nguyên `09:00–10:00`. | Đạt — bấm đổi giờ trực tiếp trên trình duyệt (xem [03-prod-tc5-reschedule-blocked.png](docs/evidence/03-prod-tc5-reschedule-blocked.png)) + `npm run verify:quota` | Chạy cùng mã nguồn đã kiểm ở máy (ưu tiên kiểm 2 tiêu chí chính TC1–TC2 trên mạng theo yêu cầu bài) |
+| TC6: Tiếp TC5, đổi giờ `"Họp nhóm tuần"` `09:00–10:00` → `09:00–10:30` (`1,5 giờ`, tổng `5,0 giờ`) → thành công, dòng cũ có `cancelled_at`, thêm dòng mới `09:00–10:30`. | Đạt — bấm đổi giờ trực tiếp trên trình duyệt (thẻ cập nhật `09:00–10:30`, xem [04-prod-mobile-375.png](docs/evidence/04-prod-mobile-375.png)) + `npm run verify:quota` | Chạy cùng mã nguồn đã kiểm ở máy |
+| TC7: Dữ liệu sẵn `6,0 giờ` trong tuần `14/12`: giữ nguyên lịch cũ; đặt mới `0,5 giờ` & kéo dài `2,0→2,5 giờ` bị chặn (báo đã dùng `6 giờ`, còn lại `0 giờ`); rút ngắn `2,0→1,5 giờ` thành công (tổng còn `5,5 giờ`). | Đạt — `npm run verify:quota` kịch bản TC7 trên CSDL tạm | Chạy cùng mã nguồn đã kiểm ở máy (cần dữ liệu sẵn `6,0 giờ` trên CSDL tạm) |
+| TC8: Dữ liệu mẫu (`Nam` `2,5 giờ`, `Hà` `1,0 giờ`), đặt cho `Nam` `"Tổng kết"` Phòng Trúc `2026-12-20` (Chủ Nhật) `09:00–12:00` (`3,0 giờ`) → bị chặn (gộp 3 phòng = `5,5 giờ > 5,0 giờ`), CSDL giữ nguyên. | Đạt — bấm trực tiếp trên trình duyệt (báo `đã dùng 2,5 giờ, còn lại 2,5 giờ`) + `npm run verify:quota` | Chạy cùng mã nguồn đã kiểm ở máy |
 
-### Ảnh bằng chứng bản chạy thật (`PORT=4123 npm start`)
+### Ảnh bằng chứng bản chạy thật (`PORT=4123 npm start` và trên Render)
 - Màn `Phòng họp` + chân trang ghi chú bản `v0.1`: [01-prod-rooms.png](docs/evidence/01-prod-rooms.png)
-- Chặn đặt vượt hạn mức `5 giờ/tuần` (TC2): [02-prod-tc2-quota-blocked.png](docs/evidence/02-prod-tc2-quota-blocked.png)
-- Chặn đổi giờ kéo dài vượt hạn mức (TC5): [03-prod-tc5-reschedule-blocked.png](docs/evidence/03-prod-tc5-reschedule-blocked.png)
+- Chặn đặt vượt hạn mức `5 giờ/tuần` ở máy (TC2): [02-prod-tc2-quota-blocked.png](docs/evidence/02-prod-tc2-quota-blocked.png)
+- Chặn đổi giờ kéo dài vượt hạn mức ở máy (TC5): [03-prod-tc5-reschedule-blocked.png](docs/evidence/03-prod-tc5-reschedule-blocked.png)
 - Giao diện mobile `375px` sau khi đổi giờ vừa biên (TC6) + chân trang: [04-prod-mobile-375.png](docs/evidence/04-prod-mobile-375.png)
+- Kiểm trực tiếp trên mạng `https://ss8-01-adsd.onrender.com` (mobile `375x812`, TC2): [05-live-render-mobile-tc2.png](docs/evidence/05-live-render-mobile-tc2.png)
 
 ## Cách quay lại bản trước
 
