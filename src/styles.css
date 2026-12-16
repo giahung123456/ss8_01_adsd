@@ -1,6 +1,11 @@
 :root {
   --primary: #b3121b;
   --primary-hover: #910e15;
+  --error-bg: #fdf2f3;
+  --error-border: #f3c4c8;
+  --success: #146c43;
+  --success-bg: #edf7f1;
+  --success-border: #b7e1c9;
   --border: #e2e4e9;
   --text: #1f2328;
   --muted: #59636e;
@@ -40,6 +45,7 @@ body {
 
 .app-nav {
   display: flex;
+  flex-wrap: wrap;
   gap: 8px;
 }
 
@@ -106,11 +112,56 @@ input,
 select {
   display: block;
   width: 100%;
+  max-width: 100%;
+  min-width: 0;
   margin-top: 4px;
   padding: 8px 10px;
   border: 1px solid var(--border);
   border-radius: 8px;
   font-size: 0.95rem;
+  background: #ffffff;
+  color: var(--text);
+}
+
+.booking-form {
+  width: 100%;
+}
+
+.booking-time-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+
+.booking-time-row label {
+  flex: 1 1 130px;
+  min-width: 0;
+  margin-bottom: 0;
+}
+
+.booking-feedback {
+  margin: 14px 0 0;
+  padding: 10px 12px;
+  border-radius: 8px;
+  font-size: 0.92rem;
+  font-weight: 500;
+  line-height: 1.45;
+  overflow-wrap: break-word;
+}
+
+.booking-feedback-success {
+  color: var(--success);
+  background: var(--success-bg);
+  border: 1px solid var(--success-border);
+  border-left: 4px solid var(--success);
+}
+
+.booking-feedback-error {
+  color: var(--primary);
+  background: var(--error-bg);
+  border: 1px solid var(--error-border);
+  border-left: 4px solid var(--primary);
 }
 
 .booking-list {
@@ -137,9 +188,15 @@ select {
   gap: 12px;
 }
 
+.booking-info {
+  flex: 1 1 200px;
+  min-width: 0;
+}
+
 .booking-title {
   margin: 0 0 4px;
   font-size: 1.05rem;
+  overflow-wrap: break-word;
 }
 
 .booking-room,
@@ -147,10 +204,12 @@ select {
   margin: 2px 0;
   color: var(--muted);
   font-size: 0.92rem;
+  overflow-wrap: break-word;
 }
 
 .booking-actions {
   display: flex;
+  flex-wrap: wrap;
   gap: 8px;
 }
 
@@ -164,23 +223,33 @@ select {
 .booking-edit-fields {
   display: flex;
   flex-wrap: wrap;
-  gap: 12px;
+  gap: 10px;
 }
 
 .booking-edit-fields label {
-  flex: 1 1 140px;
+  flex: 1 1 120px;
+  min-width: 0;
   margin-bottom: 0;
   font-size: 0.9rem;
 }
 
 .booking-edit-error {
   color: var(--primary);
+  background: var(--error-bg);
+  border: 1px solid var(--error-border);
+  border-left: 4px solid var(--primary);
+  border-radius: 8px;
+  padding: 8px 10px;
   font-size: 0.9rem;
-  margin: 8px 0 0;
+  font-weight: 500;
+  line-height: 1.45;
+  margin: 10px 0 0;
+  overflow-wrap: break-word;
 }
 
 .booking-edit-actions {
   display: flex;
+  flex-wrap: wrap;
   gap: 8px;
   margin-top: 12px;
 }
@@ -211,7 +280,16 @@ select {
 
 .error-text {
   color: var(--primary);
+  background: var(--error-bg);
+  border: 1px solid var(--error-border);
+  border-left: 4px solid var(--primary);
+  border-radius: 8px;
+  padding: 10px 12px;
+  font-size: 0.92rem;
+  font-weight: 500;
+  line-height: 1.45;
   margin: 0 0 12px;
+  overflow-wrap: break-word;
 }
 
 .status-text {
@@ -226,7 +304,7 @@ select {
 
 .room-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(min(240px, 100%), 1fr));
   gap: 16px;
 }
 
@@ -259,4 +337,69 @@ select {
 
 .room-book-btn {
   width: 100%;
+}
+
+@media (max-width: 480px) {
+  body {
+    padding: 14px;
+  }
+
+  .app-header {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 10px;
+    margin-bottom: 16px;
+  }
+
+  .app-header h1 {
+    font-size: 1.35rem;
+  }
+
+  .app-nav {
+    width: 100%;
+    gap: 6px;
+  }
+
+  .nav-btn {
+    flex: 1 1 auto;
+    padding: 8px 10px;
+    font-size: 0.88rem;
+    text-align: center;
+  }
+
+  form {
+    padding: 16px;
+  }
+
+  .booking-submit-btn {
+    width: 100%;
+  }
+
+  .booking-card {
+    padding: 14px;
+  }
+
+  .booking-card-main {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .booking-info {
+    flex: none;
+    width: 100%;
+  }
+
+  .booking-actions {
+    width: 100%;
+  }
+
+  .booking-actions button,
+  .booking-edit-actions button {
+    flex: 1 1 120px;
+    text-align: center;
+  }
+
+  .booking-edit-form {
+    padding: 10px;
+  }
 }
