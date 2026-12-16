@@ -1,0 +1,9 @@
+services:
+  - type: web
+    name: ss8-01-adsd
+    runtime: node
+    plan: free
+    region: singapore
+    branch: main
+    buildCommand: npm install --include=dev && npm run build
+    startCommand: npm start

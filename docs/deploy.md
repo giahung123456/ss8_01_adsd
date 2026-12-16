@@ -90,8 +90,10 @@ git push origin v0.1
 - **Build Command**:
 
   ```bash
-  npm install && npm run build
+  npm install --include=dev && npm run build
   ```
+
+  *(Dùng `--include=dev` để chắc chắn `vite` và `@vitejs/plugin-react` luôn được cài ngay cả khi Render đặt `NODE_ENV=production`.)*
 
 - **Start Command**:
 
@@ -101,6 +103,7 @@ git push origin v0.1
 
 - **Instance Type**: chọn **Free** (miễn phí).
 - **Environment Variables**: không cần thêm biến nào (Render tự truyền biến `PORT`, ứng dụng tự đọc `process.env.PORT` và lắng nghe trên `0.0.0.0`). Không khai báo khóa API, mật khẩu hay token.
+- **Bản thiết lập nhanh (`render.yaml`)**: repo đã có sẵn tệp `render.yaml` khai báo đúng `runtime: node`, `plan: free`, `buildCommand: npm install --include=dev && npm run build`, `startCommand: npm start` để dùng với **New + → Blueprint** hoặc điền tay ở **New + → Web Service** như các bước trên.
 
 ### Bước 4: Triển khai
 
