@@ -1,5 +1,28 @@
 import {createServer} from 'node:http';
 import {db} from './db.js';
+import {checkWeeklyQuota, getWeekRange, toMinutes} from './quota.js';
+
+const ISO_DATE_RE = /^\d{4}-\d{2}-\d{2}$/;
+const TIME_HHMM_RE = /^\d{2}:\d{2}$/;
+
+const parseIsoDate = (value) => {
+  if (typeof value !== 'string' || !ISO_DATE_RE.test(value)) return null;
+  try {
+    getWeekRange(value);
+    return value;
+  } catch {
+    return null;
+  }
+};
+
+const parseTimeMinutes = (value) => {
+  if (typeof value !== 'string' || !TIME_HHMM_RE.test(value)) return null;
+  try {
+    return toMinutes(value);
+  } catch {
+    return null;
+  }
+};
 
 const send = (response, status, body) => {
   response.writeHead(status, {'content-type': 'application/json; charset=utf-8'});
@@ -40,15 +63,38 @@ createServer(async (request, response) => {
       return send(response, 400, {error: 'Thông tin chưa hợp lệ'});
     }
     const {roomId, owner, title, date, startTime, endTime} = body || {};
-    if (!roomId || !owner || !title || !date || !startTime || !endTime || endTime <= startTime) {
+    const validDate = parseIsoDate(date);
+    const startMinutes = parseTimeMinutes(startTime);
+    const endMinutes = parseTimeMinutes(endTime);
+    if (
+      !roomId ||
+      typeof owner !== 'string' ||
+      !owner.trim() ||
+      typeof title !== 'string' ||
+      !title.trim() ||
+      !validDate ||
+      startMinutes === null ||
+      endMinutes === null ||
+      endMinutes <= startMinutes
+    ) {
       return send(response, 400, {error: 'Thông tin chưa hợp lệ'});
     }
+    const normalizedOwner = owner.trim();
+    const normalizedTitle = title.trim();
     const clash = db
       .prepare('SELECT id FROM bookings WHERE room_id = ? AND date = ? AND cancelled_at IS NULL AND start_time < ? AND end_time > ?')
-      .get(roomId, date, endTime, startTime);
+      .get(roomId, validDate, endTime, startTime);
     if (clash) return send(response, 409, {error: 'Phòng đã có người đặt trong giờ này'});
+    const quota = checkWeeklyQuota(db, {
+      owner: normalizedOwner,
+      date: validDate,
+      newDurationMinutes: endMinutes - startMinutes,
+    });
+    if (!quota.allowed) {
+      return send(response, 400, {error: quota.error});
+    }
     db.prepare('INSERT INTO bookings (room_id, owner, title, date, start_time, end_time) VALUES (?, ?, ?, ?, ?, ?)').run(
-      roomId, owner, title, date, startTime, endTime,
+      roomId, normalizedOwner, normalizedTitle, validDate, startTime, endTime,
     );
     return send(response, 201, {ok: true});
   }
@@ -73,11 +119,13 @@ createServer(async (request, response) => {
       return send(response, 400, {error: 'Thông tin chưa hợp lệ'});
     }
     const {startTime, endTime} = body || {};
-    if (!startTime || !endTime || endTime <= startTime) {
+    const startMinutes = parseTimeMinutes(startTime);
+    const endMinutes = parseTimeMinutes(endTime);
+    if (startMinutes === null || endMinutes === null || endMinutes <= startMinutes) {
       return send(response, 400, {error: 'Thông tin chưa hợp lệ'});
     }
     const existing = db
-      .prepare('SELECT id, room_id, owner, title, date FROM bookings WHERE id = ? AND cancelled_at IS NULL')
+      .prepare('SELECT id, room_id, owner, title, date, start_time, end_time FROM bookings WHERE id = ? AND cancelled_at IS NULL')
       .get(id);
     if (!existing) {
       return send(response, 404, {error: 'Không tìm thấy'});
@@ -87,6 +135,16 @@ createServer(async (request, response) => {
       .get(existing.room_id, existing.date, id, endTime, startTime);
     if (clash) {
       return send(response, 409, {error: 'Phòng đã có người đặt trong giờ này'});
+    }
+    const oldDurationMinutes = Math.max(0, toMinutes(existing.end_time) - toMinutes(existing.start_time));
+    const quota = checkWeeklyQuota(db, {
+      owner: existing.owner,
+      date: existing.date,
+      newDurationMinutes: endMinutes - startMinutes,
+      oldDurationMinutes,
+    });
+    if (!quota.allowed) {
+      return send(response, 400, {error: quota.error});
     }
     let newId;
     db.exec('BEGIN');
