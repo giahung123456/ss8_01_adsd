@@ -339,6 +339,21 @@ select {
   width: 100%;
 }
 
+.app-footer {
+  margin-top: 24px;
+  padding-top: 14px;
+  border-top: 1px solid var(--border);
+  color: var(--muted);
+  font-size: 0.85rem;
+  line-height: 1.45;
+  text-align: center;
+  overflow-wrap: break-word;
+}
+
+.app-footer p {
+  margin: 0;
+}
+
 @media (max-width: 480px) {
   body {
     padding: 14px;
@@ -401,5 +416,12 @@ select {
 
   .booking-edit-form {
     padding: 10px;
+  }
+
+  .app-footer {
+    margin-top: 20px;
+    padding-top: 12px;
+    font-size: 0.82rem;
+    text-align: left;
   }
 }

@@ -51,6 +51,11 @@ function App() {
       {screen === 'rooms' && <Rooms onBookRoom={handleBookRoom} />}
       {screen === 'book' && <BookingForm initialRoomId={selectedRoomId} />}
       {screen === 'my' && <MyBookings onBookRoom={() => handleBookRoom()} />}
+      <footer className="app-footer">
+        <p>
+          Bản thử nghiệm v0.1 chạy gói miễn phí — dữ liệu có thể quay về dữ liệu mẫu ban đầu khi dịch vụ ngủ hoặc khởi động lại.
+        </p>
+      </footer>
     </main>
   );
 }

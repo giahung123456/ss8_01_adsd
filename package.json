@@ -2,7 +2,11 @@
   "name": "meeting-room-booking",
   "private": true,
   "type": "module",
+  "engines": {
+    "node": ">=22.13.0"
+  },
   "scripts": {
+    "start": "node server/index.js",
     "server": "node server/index.js",
     "dev": "vite --port 5190 --strictPort",
     "build": "vite build",
