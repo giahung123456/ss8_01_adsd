@@ -6,7 +6,8 @@
     "server": "node server/index.js",
     "dev": "vite --port 5190 --strictPort",
     "build": "vite build",
-    "show:bookings": "node server/show-bookings.js"
+    "show:bookings": "node server/show-bookings.js",
+    "verify:quota": "node scripts/verify-quota.mjs"
   },
   "dependencies": {"react": "19.1.1", "react-dom": "19.1.1"},
   "devDependencies": {"vite": "7.1.5", "@vitejs/plugin-react": "5.0.2"}

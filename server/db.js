@@ -1,7 +1,10 @@
 import {DatabaseSync} from 'node:sqlite';
 import {fileURLToPath} from 'node:url';
 
-export const db = new DatabaseSync(fileURLToPath(new URL('./data.db', import.meta.url)));
+const defaultDbPath = fileURLToPath(new URL('./data.db', import.meta.url));
+const dbPath = process.env.DB_PATH?.trim() || defaultDbPath;
+
+export const db = new DatabaseSync(dbPath);
 
 db.exec(`
   CREATE TABLE IF NOT EXISTS rooms (id INTEGER PRIMARY KEY, name TEXT NOT NULL, capacity INTEGER NOT NULL);

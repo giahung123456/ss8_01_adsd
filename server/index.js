@@ -42,6 +42,8 @@ const BOOKING_SELECT = `
   JOIN rooms r ON r.id = b.room_id
 `;
 
+const PORT = Number(process.env.PORT) || 5191;
+
 createServer(async (request, response) => {
   const url = new URL(request.url, 'http://localhost');
   if (request.method === 'GET' && url.pathname === '/api/rooms') {
@@ -169,4 +171,4 @@ createServer(async (request, response) => {
     return send(response, 200, {ok: true, booking});
   }
   return send(response, 404, {error: 'Không tìm thấy'});
-}).listen(5191, () => console.log('API: http://localhost:5191'));
+}).listen(PORT, () => console.log(`API: http://localhost:${PORT}`));
